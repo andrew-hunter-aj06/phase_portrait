@@ -1,0 +1,96 @@
+preprocess:
+
+  # Longest side of image (pixels) after resizing
+  # Also denotes the most Fourier terms possible in each direction
+  max_size: 600
+
+  # Standard deviation of the Gaussian blur (as a fraction of image's longest side)
+  blur: 0.01
+
+  # Contrast of H after normalising to pixel values to [0, 1]
+  #  < 1 pulls values towards the middle (flatter)
+  #  = 1 no change
+  #  > 1 pushes bright towards white and dark towards black (sharper)
+  contrast: 1.0
+
+  # Files to save
+  preprocess_png: true
+  preprocess_obj: true
+
+
+fourier:
+
+  # Number of cosine terms across (m = 0, ..., terms_x - 1) and down (n = 0, ..., terms_y - 1)
+  # More terms of H(x, y) follow original image more closely
+  terms_x: 60
+  terms_y: 60
+
+  # Number of slider positions in fourier_viewer.html evenly spaced from K = 0 to K = max_size terms (both included)
+  steps: 61
+
+  # Files to save
+  fourier_png: true
+  fourier_obj: true
+  fourier_viewer_html: true
+
+
+critical_points:
+
+  # Distance between scan points (pixels)
+  # A single critical point is looked for in every grid_step x grid_step square
+  grid_step: 2
+
+  # Ignore points this close to the border (pixels) since the even extension image creates extra points there
+  # This parameter is ignore when computing all critical points of Fourier Series H(x, y)
+  edge_margin: 2
+
+  # Points with |det J| below this are marked as degenerate (the linearisation cannot classify them)
+  min_det: 1e-12
+
+  # Keep only points with |det J| at least this fraction of the largest (0 keeps all of them)
+  # Avoids classifying miniscule ripples on image
+  # This parameter is ignore when computing all critical points of Fourier Series H(x, y)
+  min_strength: 0.05
+
+  # Length of the eigenvector arrows (pixels) drawn in critical_points.png
+  eigen_length: 22
+
+  # Files to save
+  critical_points_png: true
+  critical_points_md: true
+
+
+trajectories:
+
+  # Distance between points along a trajectory (pixels)
+  step: 0.5
+
+  # Minimum distance (pixels) between the trajectories drawn in trajectories_even.png
+  even_spacing: 10
+
+  # H(x, y) is conserved thus trajectories follow H(x, y) = c
+  # Number of levels c denoting trajectories drawn in trajectories_dense.png and subsequent images
+  levels: 60
+
+  # Distribution of the levels c between maximum and minimum values of H(x, y)
+  #  < 1 packs more of them into the high values of H (denser trajectories in light areas of image)
+  #  = 1 spreads them evenly
+  #  > 1 packs more of them into the low values of H (denser trajectories in dark areas of image)
+  level_power: 2.0
+
+  # Size of the images and animation compared to H (the processed image, longest side max_size)
+  # Scaling image allows trajectory lines to be more visible
+  scale: 2
+
+  # Width of the trajectory lines (pixels) in the scaled images and animation
+  line_width: 1.5
+
+  # Length of the animation (seconds) for every trajectory to grow from t = 0
+  seconds: 12
+
+  # Files to save
+  trajectories_even_png: true
+  trajectories_dense_png: true
+  trajectories_fourier_png: true
+  trajectories_original_png: true
+  trajectory_viewer_html: true
