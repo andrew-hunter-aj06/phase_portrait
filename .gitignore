@@ -1,6 +1,3 @@
 build/
 output/*
-!output/cat/build/
-output/
-build/
-output/
+!output/cat/
